@@ -1,0 +1,1570 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                            <link rel="icon" type="image/jpeg" href="icono.jpeg">
+<link rel="apple-touch-icon" href="icono.jpeg">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                /* ================================================================
+   STYLE.CSS · INVITACIÓN XV AÑOS — JOHANA (v2.0)
+   Organizado por secciones. Paleta: ROJO (principal) + DORADO.
+   ================================================================ */
+
+/* ---------- 1. RESET Y BASE ---------- */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:#333;background:#F9F9F9;overflow-x:hidden;line-height:1.7}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:#A62639;color:#fff}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:#F9F9F9}
+::-webkit-scrollbar-thumb{background:linear-gradient(#A62639,#D4A853);border-radius:4px}
+
+/* ---------- 2. ACCESIBILIDAD ---------- */
+.skip-link{position:fixed;top:-60px;left:12px;z-index:99999;background:#A62639;color:#fff;padding:10px 18px;border-radius:0 0 10px 10px;font-size:14px;transition:top .3s ease;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid #D4A853;outline-offset:3px;border-radius:6px}
+
+/* ---------- 3. BARRA DE PROGRESO ---------- */
+#progressBar{position:fixed;top:0;left:0;height:9px;width:0;background:linear-gradient(to right,#A62639,#D4A853);box-shadow:0 0 8px rgba(212,168,83,.6);z-index:9990;transition:width .08s linear}
+
+/* ---------- 4. SPLASH / PORTADA ---------- */
+#splashScreen{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 35%,#6B1828 0%,#4A101C 45%,#20060B 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease,transform .9s ease}
+#splashScreen.hidden{opacity:0;transform:scale(1.06);pointer-events:none}
+.splash-content{position:relative;z-index:2;text-align:center;padding:0 24px;animation:splashIn 1.6s ease}
+@keyframes splashIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.splash-eyebrow{font-family:'Inter',sans-serif;color:rgba(212,168,83,.75);font-size:13px;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px}
+.splash-title{font-family:'Great Vibes',cursive;color:#fff;font-size:3.6rem;margin-bottom:6px}
+.splash-name{font-family:'Montserrat',sans-serif;color:#fff;font-weight:300;font-size:2rem;letter-spacing:7px;margin-bottom:14px}
+.splash-line{width:70px;height:1px;background:linear-gradient(to right,transparent,#D4A853,transparent);margin:18px auto}
+.splash-date{font-family:'Montserrat',sans-serif;color:rgba(255,255,255,.65);font-size:14px;font-weight:300;letter-spacing:2px;text-transform:capitalize}
+.load-wrap{margin:26px auto 0;width:220px}
+.load-track{height:3px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+#loadBarFill{height:100%;width:0;background:linear-gradient(to right,#A62639,#D4A853);transition:width .3s ease}
+.load-txt{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:1px}
+.btn-open{margin-top:24px;padding:14px 42px;border:1px solid rgba(212,168,83,.65);background:transparent;color:#D4A853;font-family:'Montserrat',sans-serif;font-size:14px;letter-spacing:2px;cursor:pointer;border-radius:40px;transition:all .4s ease}
+.btn-open:hover:not(:disabled){background:rgba(212,168,83,.18);transform:scale(1.05)}
+.btn-open:disabled{opacity:.45;cursor:wait}
+.btn-open.ready{animation:btnPulse 2.2s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,168,83,.4)}50%{box-shadow:0 0 0 14px rgba(212,168,83,0)}}
+/* Estrellas fugaces + titilantes */
+.shoot-star{position:absolute;width:3px;height:3px;background:#FFF8E7;border-radius:50%;box-shadow:0 0 8px 2px rgba(255,240,200,.85);opacity:0;z-index:1;animation:shootAnim var(--dur) linear var(--delay) infinite}
+.shoot-star::before{content:'';position:absolute;top:50%;right:2px;transform:translateY(-50%);width:90px;height:1.5px;background:linear-gradient(to left,rgba(255,248,231,.9),transparent)}
+@keyframes shootAnim{0%{transform:rotate(var(--rot)) translateX(0);opacity:0}8%{opacity:1}55%{opacity:1}100%{transform:rotate(var(--rot)) translateX(520px);opacity:0}}
+.twinkle{position:absolute;width:3px;height:3px;background:#F5E7C8;border-radius:50%;z-index:1;opacity:.3;animation:twinkleAnim var(--tdur) ease-in-out var(--tdelay) infinite}
+@keyframes twinkleAnim{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.9;transform:scale(1.4)}}
+
+/* ---------- 5. CONTENIDO PRINCIPAL ---------- */
+#mainContent{opacity:0;transition:opacity 1s ease .4s}
+#mainContent.visible{opacity:1}
+.section{padding:64px 24px}
+@media(min-width:768px){.section{padding:96px 24px}}
+.container{max-width:1100px;margin:0 auto}
+.container-sm{max-width:680px;margin:0 auto}
+.bg-bone{background:#F9F9F9}.bg-white{background:#fff}
+.texture-gold{background-image:radial-gradient(rgba(212,168,83,.09) 1px,transparent 1px);background-size:24px 24px}
+.center{text-align:center}
+
+/* Animaciones de entrada */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-40px);transition:opacity .9s ease,transform .9s ease}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(40px);transition:opacity .9s ease,transform .9s ease}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+.blur-reveal{opacity:0;filter:blur(14px);transition:opacity 1.4s ease,filter 1.4s ease}
+.blur-reveal.revealed{opacity:1;filter:blur(0)}
+
+/* Divisores y etiquetas */
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;padding:24px 0}
+.divider::before,.divider::after{content:'';height:1px;width:80px;background:linear-gradient(to right,transparent,#D4A853,transparent)}
+.divider span{color:#D4A853;font-size:18px}
+.eyebrow{font-family:'Inter',sans-serif;color:#A62639;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px}
+.h-title{font-family:'Montserrat',sans-serif;color:#333;font-weight:300;font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:40px}
+
+/* ---------- 6. NAVEGACIÓN ---------- */
+.nav-bar{position:fixed;top:0;left:0;width:100%;z-index:50;padding:12px 24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:all .3s ease}
+.nav-bar.scrolled{background:rgba(255,255,255,.96);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Great Vibes',cursive;color:#A62639;font-size:1.5rem}
+.nav-links{display:none;gap:32px}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{color:#333;font-size:14px;font-weight:500;text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:#A62639}
+.nav-burger{display:block;background:none;border:none;cursor:pointer;padding:6px}
+@media(min-width:768px){.nav-burger{display:none}}
+.nav-mobile{display:none;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-radius:16px;margin-top:8px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.nav-mobile.open{display:block}
+.nav-mobile a{display:block;padding:8px 0;color:#333;text-decoration:none}
+.nav-mobile a:hover{color:#A62639}
+
+/* ---------- 7. HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding-bottom:64px;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(1.12)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(32,6,11,.15) 0%,rgba(32,6,11,.45) 55%,rgba(32,6,11,.78) 100%)}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;background:rgba(212,168,83,.5);border-radius:50%;animation:floatP 7s ease-in-out infinite}
+@keyframes floatP{0%,100%{transform:translateY(0) scale(1);opacity:.35}50%{transform:translateY(-22px) scale(1.4);opacity:.75}}
+.hero-content{position:relative;z-index:10;text-align:center;max-width:760px;margin:0 auto;width:100%;padding:0 24px}
+.hero-eyebrow{color:rgba(255,255,255,.85);font-size:14px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:16px}
+.hero-title{font-family:'Great Vibes',cursive;color:#fff;font-size:clamp(2.6rem,9vw,5rem);margin-bottom:16px;line-height:1}
+.hero-name{font-family:'Montserrat',sans-serif;color:#fff;font-weight:300;font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:.15em;margin-bottom:24px}
+.hero-quote{color:rgba(255,255,255,.9);font-size:clamp(1rem,2.5vw,1.15rem);max-width:560px;margin:0 auto 32px;font-style:italic;line-height:1.7}
+.hero-date-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:40px}
+.hero-date-wrap .line{width:48px;height:1px;background:#D4A853}
+.hero-date{font-family:'Montserrat',sans-serif;color:#fff;font-weight:300;font-size:clamp(1rem,3vw,1.25rem);letter-spacing:.05em;text-transform:capitalize}
+.hero-arrow{color:rgba(255,255,255,.7)}
+.hero-arrow svg{width:24px;height:24px;margin:0 auto}
+.hero-arrow p{font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-top:12px}
+.hero-arrow.bounce{animation:arrowBounce 1.2s ease-in-out 3}
+@keyframes arrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+
+/* ---------- 8. FAMILIA ---------- */
+.family-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.04);max-width:440px;margin:0 auto}
+.family-label{color:rgba(51,51,51,.6);font-size:12px;text-transform:uppercase;letter-spacing:.25em;margin-bottom:16px}
+.family-name{font-family:'Montserrat',sans-serif;color:#333;font-weight:300;font-size:clamp(1.1rem,3vw,1.5rem)}
+.family-name .amp{color:rgba(166,38,57,.7)}
+.family-sep{width:32px;height:1px;background:rgba(212,168,83,.4);margin:12px auto}
+
+/* ---------- 9. MENSAJE PERSONAL ---------- */
+.quote-mark{width:40px;height:40px;color:rgba(166,38,57,.3);margin:0 auto 24px}
+.msg-p{color:rgba(51,51,51,.78);font-size:clamp(1.05rem,2.5vw,1.25rem);font-weight:300;line-height:1.95;letter-spacing:.3px;margin-bottom:24px}
+.msg-sign{margin-top:40px}
+.msg-sign .s1{font-family:'Great Vibes',cursive;color:#A62639;font-size:1.9rem}
+.msg-sign .s2{font-family:'Montserrat',sans-serif;color:#333;font-weight:300;font-size:1.5rem;margin-top:8px}
+
+/* ---------- 10. CUENTA REGRESIVA ---------- */
+.count-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:680px;margin:0 auto 36px}
+@media(min-width:768px){.count-row{gap:24px}}
+.count-card{flex:1 1 72px;max-width:150px;background:#fff;border-radius:16px;padding:18px 6px;box-shadow:0 4px 20px rgba(166,38,57,.1);border:1px solid rgba(166,38,57,.15);transition:transform .3s,box-shadow .3s}
+.count-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(166,38,57,.18)}
+.count-num{display:block;font-family:'Montserrat',sans-serif;font-weight:700;color:#A62639;font-size:clamp(1.8rem,5vw,3rem);line-height:1}
+.count-lbl{display:block;color:rgba(51,51,51,.6);font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-top:8px}
+@media(min-width:768px){.count-lbl{font-size:14px}}
+
+/* ---------- 11. ITINERARIO ---------- */
+.timeline{max-width:680px;margin:0 auto}
+.tl-item{position:relative;padding-left:34px;padding-bottom:32px}
+.tl-item::before{content:'';position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;background:#A62639;border:2px solid #fff;box-shadow:0 0 0 2px #D4A853}
+.tl-item::after{content:'';position:absolute;left:5.5px;top:26px;width:2px;height:calc(100% - 18px);background:#EAD9B0}
+.tl-item:last-child{padding-bottom:0}
+.tl-item:last-child::after{display:none}
+.tl-time{font-family:'Montserrat',sans-serif;color:#A62639;font-weight:600;font-size:1.1rem}
+.tl-title{color:#333;font-weight:500;margin:2px 0}
+.tl-sub{color:rgba(51,51,51,.6);font-size:14px}
+
+/* ---------- 12. UBICACIONES ---------- */
+.loc-grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:768px){.loc-grid{grid-template-columns:2fr 3fr}}
+.loc-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 22px rgba(0,0,0,.06)}
+.loc-card.featured{box-shadow:0 8px 34px rgba(166,38,57,.16);border:2px solid rgba(212,168,83,.4);position:relative}
+.loc-badge{position:absolute;top:16px;left:16px;z-index:2;background:#D4A853;color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-family:'Montserrat',sans-serif}
+.loc-card img{width:100%;object-fit:cover}
+.loc-card .img-sm{height:176px}.loc-card .img-lg{height:224px}
+@media(min-width:768px){.loc-card .img-lg{height:288px}}
+.loc-body{padding:24px;text-align:center}
+.loc-card.featured .loc-body{padding:32px}
+.loc-h{font-family:'Montserrat',sans-serif;color:#333;font-weight:600;margin-bottom:8px}
+.loc-card.featured .loc-h{font-size:1.5rem}
+.loc-name{font-family:'Montserrat',sans-serif;color:#A62639;font-weight:600;margin-bottom:4px}
+.loc-meta{color:rgba(51,51,51,.6);font-size:14px;margin-bottom:20px}
+.parking{margin-top:20px;background:rgba(245,231,200,.5);border:1px solid rgba(212,168,83,.3);border-radius:12px;padding:12px;text-align:left}
+.parking p{color:rgba(51,51,51,.78);font-size:12.5px;line-height:1.6}
+
+/* ---------- 13. COLORES RESERVADOS ---------- */
+.color-card{background:#F9F9F9;border-radius:16px;padding:32px;border:1px solid rgba(166,38,57,.15);box-shadow:0 6px 28px rgba(166,38,57,.08)}
+.color-card .lead{color:rgba(51,51,51,.78);font-size:1.1rem;margin-bottom:24px}
+.color-swatches{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:24px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:8px}
+.swatch .dot{width:48px;height:48px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.swatch .lbl{font-family:'Montserrat',sans-serif;font-weight:700}
+.color-amp{font-family:'Montserrat',sans-serif;color:#D4A853;font-size:1.5rem}
+
+/* ---------- 14. BOTONES ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:40px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:none;transition:all .3s}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn-primary{background:#A62639;color:#fff;padding:14px 28px}
+.btn-primary:hover{background:#7E1F2E;transform:scale(1.03)}
+.btn-outline{background:#fff;border:2px solid #A62639;color:#A62639;padding:11px 22px}
+.btn-outline:hover{background:#A62639;color:#fff}
+.btn-grad{background:linear-gradient(to right,#A62639,#7E1F2E);color:#fff;padding:16px 32px;box-shadow:0 6px 25px rgba(166,38,57,.35)}
+.btn-grad:hover{transform:scale(1.05)}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(to right,transparent 0%,rgba(255,255,255,.18) 50%,transparent 100%);transform:rotate(45deg);opacity:0}
+.shimmer:hover::after{animation:shimmerMove .8s ease-in-out}
+@keyframes shimmerMove{0%{left:-50%;opacity:1}100%{left:150%;opacity:0}}
+
+/* ---------- 15. FORMULARIO RSVP ---------- */
+.form-group{margin-bottom:24px}
+.form-label{display:block;color:#333;font-size:14px;font-weight:500;margin-bottom:8px}
+.input-wrap{position:relative}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.form-input{width:100%;border:1px solid #E5E5E5;border-radius:10px;padding:14px 18px;font-family:'Inter',sans-serif;font-size:15px;background:#fff;transition:all .3s}
+.form-input:focus{outline:none;border-color:#A62639;box-shadow:0 0 0 3px rgba(166,38,57,.15)}
+.form-input:disabled{background:#f5f5f5;cursor:not-allowed}
+.form-input.has-icon{padding-left:44px}
+.form-input.center{text-align:center;width:80px}
+.found-badge{display:none;align-items:center;gap:8px;margin-top:8px;background:#E8F5E9;border:1px solid #A5D6A7;color:#2E7D32;padding:8px 16px;border-radius:12px;font-size:14px;font-weight:500;width:fit-content}
+.found-badge.show{display:flex}
+.dup-alert{display:none;background:#FFF3E0;border:1px solid #FFE0B2;border-radius:12px;padding:16px;margin-bottom:24px}
+.dup-alert.show{display:block}
+.dup-alert p{color:rgba(51,51,51,.8);font-size:14px;line-height:1.6}
+.toggle-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.toggle-opt{padding:12px 26px;border-radius:30px;border:2px solid #E5E5E5;cursor:pointer;font-weight:500;font-size:15px;user-select:none;transition:all .3s}
+.toggle-opt.active-yes{background:#A62639;border-color:#A62639;color:#fff}
+.toggle-opt.active-no{background:#888;border-color:#888;color:#fff}
+.num-row{display:flex;align-items:center;gap:16px;justify-content:center}
+.num-btn{width:40px;height:40px;border-radius:50%;border:1px solid #A62639;background:transparent;color:#A62639;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.num-btn:hover{background:#A62639;color:#fff}
+.form-hint{color:rgba(51,51,51,.6);font-size:12px;margin-top:8px;text-align:center}
+.btn-submit{width:100%;background:#A62639;color:#fff;padding:16px;border:none;border-radius:40px;font-family:'Inter',sans-serif;font-size:16px;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-submit:hover:not(:disabled){background:#7E1F2E;transform:scale(1.02)}
+.btn-submit:active:not(:disabled){transform:scale(.98)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed}
+.deadline-note{color:rgba(51,51,51,.6);font-size:12px;text-align:center;margin-bottom:40px}
+.deadline-note a{color:#A62639;font-weight:600}
+.wa-after{display:none;margin-top:24px;text-align:center}
+.wa-after.show{display:block}
+.btn-wa{background:#25D366;color:#fff;padding:14px 32px;box-shadow:0 4px 16px rgba(37,211,102,.3)}
+.btn-wa:hover{background:#1da851}
+
+/* ---------- 16. REGALOS ---------- */
+.gift-card{background:#F9F9F9;border-radius:16px;padding:40px;box-shadow:0 4px 20px rgba(0,0,0,.04);text-align:center}
+.gift-icon{width:64px;height:64px;background:#F5E7C8;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.gift-icon svg{width:32px;height:32px;color:#D4A853}
+.gift-h{font-family:'Montserrat',sans-serif;color:#333;font-weight:300;font-size:1.5rem;margin-bottom:16px}
+.gift-p{color:rgba(51,51,51,.78);line-height:1.7}
+.gift-note{color:rgba(51,51,51,.6);font-size:14px;font-style:italic;margin-top:16px}
+
+/* ---------- 17. GALERÍA / HISTORIA + LIGHTBOX ---------- */
+.gallery-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+.history-card{position:relative;border-radius:18px;overflow:hidden;cursor:pointer}
+.history-card img{width:100%;height:320px;object-fit:cover;transition:transform .7s ease}
+@media(max-width:640px){.history-card img{height:260px}}
+.history-card:hover img,.history-card:focus-visible img{transform:scale(1.06)}
+.h-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(32,6,11,.72) 0%,rgba(32,6,11,.05) 55%);display:flex;align-items:flex-end;padding:24px}
+.g-etapa{color:#D4A853;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.g-titulo{color:#fff;font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.25rem}
+.g-texto{color:rgba(255,255,255,.8);font-size:14px;margin-top:4px}
+#lightbox{position:fixed;inset:0;background:rgba(20,4,8,.96);z-index:9000;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease}
+#lightbox.active{opacity:1;pointer-events:all}
+#lbImg{max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:opacity .25s ease}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:none;color:#fff;width:50px;height:50px;border-radius:50%;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;transition:background .3s}
+.lb-btn:hover{background:rgba(212,168,83,.4)}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:20px}
+.lb-close:hover{background:rgba(166,38,57,.6)}
+#lbCount{position:absolute;bottom:22px;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:2px;font-family:'Montserrat',sans-serif}
+
+/* ---------- 18. CONTACTO + FOOTER ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:560px;margin:0 auto}
+@media(min-width:640px){.contact-grid{grid-template-columns:1fr 1fr}}
+.contact-card{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid rgba(166,38,57,.15);border-radius:14px;padding:14px 20px;text-decoration:none;transition:all .3s}
+.contact-card:hover{border-color:#A62639;box-shadow:0 4px 18px rgba(166,38,57,.12);transform:translateY(-2px)}
+.contact-card .role{color:rgba(51,51,51,.7);font-size:14px}
+.contact-card .num{font-family:'Montserrat',sans-serif;color:#A62639;font-weight:600}
+footer{padding:64px 24px;text-align:center;background:linear-gradient(135deg,#2B0A10 0%,#1A0508 100%)}
+.footer-name{font-family:'Great Vibes',cursive;color:#F3D8DC;font-size:1.9rem;margin-bottom:20px}
+.footer-date{color:rgba(255,255,255,.55);font-size:14px;margin-bottom:24px;text-transform:capitalize}
+.footer-line{width:64px;height:1px;background:linear-gradient(to right,transparent,#D4A853,transparent);margin:24px auto}
+.footer-msg{color:rgba(255,255,255,.75);font-size:16px;line-height:1.9;max-width:440px;margin:0 auto 20px}
+.footer-sub{color:rgba(255,255,255,.7);font-size:14px;margin-bottom:4px}
+.footer-sign{font-family:'Great Vibes',cursive;color:#D4A853;font-size:1.5rem}
+
+/* ---------- 19. REPRODUCTOR DE MÚSICA ---------- */
+#playerWrap{position:fixed;bottom:18px;right:18px;z-index:8000;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#playerCore{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:box-shadow .25s ease}
+#spectrumCanvas{position:absolute;inset:0;width:132px;height:132px;pointer-events:none}
+#vinylBtn{position:relative;z-index:2;width:92px;height:92px;border-radius:50%;border:none;cursor:pointer;background:transparent;padding:0}
+.vinyl-disc{position:absolute;inset:0;width:64px;height:64px;margin:auto;border-radius:50%;background:radial-gradient(circle,#2a2a2a 0 30%,#161616 31% 100%);box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+.vinyl-disc::before{content:'';position:absolute;inset:3px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.08) 0 1px,transparent 1px 4px)}
+.vinyl-label{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#A62639,#7E1F2E);border:2px solid #D4A853;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;color:#F5E7C8;font-size:16px}
+.pp-icon{position:absolute;inset:0;margin:auto;width:26px;height:26px;fill:#F5E7C8;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.pp-icon .pp-play{transform-origin:12px 12px;transition:all .35s cubic-bezier(.4,0,.2,1)}
+.pp-icon .pp-pause{transform-origin:12px 12px;opacity:0;transform:scale(.4) rotate(-90deg);transition:all .35s cubic-bezier(.4,0,.2,1)}
+#playerWrap.playing .pp-play{opacity:0;transform:scale(.4) rotate(90deg)}
+#playerWrap.playing .pp-pause{opacity:1;transform:scale(1) rotate(0)}
+#playerPanel{width:230px;background:rgba(26,5,8,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(212,168,83,.35);border-radius:16px;padding:12px 14px;color:#fff;opacity:0;transform:translateY(8px);pointer-events:none;transition:all .4s ease}
+#playerWrap.panelOpen #playerPanel{opacity:1;transform:none;pointer-events:auto}
+#songInfo{font-size:12px;color:#F5E7C8;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progBar{height:14px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+#progTrack{position:relative;width:100%;height:4px;background:rgba(255,255,255,.18);border-radius:2px}
+#progFill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(to right,#D4A853,#F0D48A);border-radius:2px}
+#progKnob{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;background:#F5E7C8;border:2px solid #D4A853;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);opacity:0;transition:opacity .2s}
+#progBar:hover #progKnob,#progBar:focus-visible #progKnob{opacity:1}
+.time-row{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;font-variant-numeric:tabular-nums}
+.vol-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+#muteBtn{background:none;border:none;cursor:pointer;font-size:15px;padding:2px;line-height:1}
+#volSlider{flex:1;-webkit-appearance:none;appearance:none;height:3px;background:rgba(255,255,255,.25);border-radius:2px;outline:none}
+#volSlider::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;background:#D4A853;border-radius:50%;cursor:pointer}
+#volSlider::-moz-range-thumb{width:11px;height:11px;background:#D4A853;border:none;border-radius:50%;cursor:pointer}
+#musicToast{position:fixed;bottom:160px;right:18px;z-index:8001;max-width:250px;background:rgba(26,5,8,.92);border:1px solid rgba(212,168,83,.45);color:#F5E7C8;padding:12px 16px;border-radius:14px;font-size:13px;line-height:1.5;opacity:0;transform:translateY(10px);transition:all .5s ease;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.3);cursor:pointer}
+#musicToast.show{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- 20. COMPARTIR ---------- */
+#shareBtn{position:fixed;bottom:24px;left:24px;z-index:8000;width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+#shareBtn:hover{transform:scale(1.1)}
+#shareBtn svg{width:20px;height:20px;color:#A62639}
+#shareBtn::after{content:'Compartir Invitación';position:absolute;bottom:110%;left:0;transform:translateY(4px);background:#333;color:#fff;font-size:11px;padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .3s}
+#shareBtn:hover::after,#shareBtn:focus-visible::after{opacity:1;transform:translateY(0)}
+#shareBtn.no-tip::after{display:none}
+#shareMenu{position:fixed;bottom:84px;left:24px;z-index:8000;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px;display:none;min-width:230px}
+#shareMenu.show{display:block;animation:menuIn .3s ease}
+@keyframes menuIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.share-option{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;cursor:pointer;transition:background .2s;font-size:14px;color:#333}
+.share-option:hover,.share-option:focus-visible{background:#fc0202;outline:none}
+.share-option svg{width:20px;height:20px;flex-shrink:0}
+
+/* ---------- 21. VOLVER ARRIBA / MODAL / TOAST ---------- */
+#toTopBtn{position:fixed;left:24px;bottom:150px;z-index:8000;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:#A62639;color:#fff;box-shadow:0 4px 16px rgba(166,38,57,.4);display:flex;align-items:center;justify-content:center;transition:all .3s;opacity:0;pointer-events:none;transform:translateY(12px)}
+#toTopBtn svg{width:20px;height:20px}
+#toTopBtn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#toTopBtn:hover{background:#D4A853}
+.modal-overlay{position:fixed;inset:0;background:rgba(20,4,8,.55);z-index:7000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:20px}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:20px;padding:40px;max-width:460px;width:100%;text-align:center;transform:scale(.9);transition:transform .3s}
+.modal-overlay.active .modal-box{transform:scale(1)}
+.modal-check{width:64px;height:64px;background:#E8F5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.modal-check svg{width:32px;height:32px;color:#4CAF50}
+.modal-title{font-family:'Montserrat',sans-serif;color:#333;font-weight:600;font-size:1.5rem;margin-bottom:12px}
+.modal-msg{color:rgba(51,51,51,.7);margin-bottom:24px}
+.modal-close{background:none;border:none;color:rgba(51,51,51,.5);font-size:14px;cursor:pointer;margin-top:12px}
+.modal-close:hover{color:rgba(51,51,51,.7)}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(100px);background:#333;color:#fff;padding:14px 26px;border-radius:12px;font-size:14px;z-index:9500;transition:transform .4s;box-shadow:0 4px 20px rgba(0,0,0,.25);max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- 22. REDUCED MOTION ---------- */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .blur-reveal{opacity:1!important;filter:none!important}
+  .shoot-star,.twinkle{display:none!important}
+}
+/* Reproductor más pequeño en móviles (solo escala) + clic más grande */
+@media(max-width:640px){
+  #playerWrap{transform:scale(.82);transform-origin:bottom right}
+  #vinylBtn{width:104px;height:104px}
+}
+
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis XV Años – Johana</title>
+   <link rel="icon" type="image/jpeg" href="icono.jpeg">
+<link rel="apple-touch-icon" href="icono.jpeg">
+ <!-- SEO + vista previa al compartir (Open Graph / Twitter) -->
+<meta name="description" content="Estás invitado a celebrar los XV años de Johana. Sábado 19 de septiembre de 2026. ¡Te esperamos para compartir una noche inolvidable llena de amor y alegría!">
+<meta name="theme-color" content="#A62639">
+<meta property="og:title" content="Mis XV Años – Johana">
+<meta property="og:description" content="Estás invitado a celebrar mis XV años. Sábado 19 de septiembre de 2026. ¡No faltes! 🎀">
+<meta property="og:url" content="https://xv-johana.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://xv-johana.netlify.app/open.jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Johana - Mis XV Años">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mis XV Años – Johana">
+<meta name="twitter:description" content="Sábado 19 de septiembre de 2026. ¡Te espero para celebrar juntos! 🎀">
+<meta name="twitter:image" content="https://xv-johana.netlify.app/open.jpeg">
+
+  <!-- Fuentes (Fontsource CDN) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/index.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/fontsource/css/montserrat@latest/index.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/fontsource/css/great-vibes@latest/index.css" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Accesibilidad: saltar al contenido -->
+  <a href="#mainContent" class="skip-link">Saltar al contenido</a>
+
+  <!-- Barra de progreso de lectura -->
+  <div id="progressBar" role="progressbar" aria-label="Progreso de la invitación"></div>
+
+  <!-- ============ SPLASH / PORTADA ============ -->
+  <div id="splashScreen" role="dialog" aria-label="Portada de la invitación">
+    <div class="splash-content">
+      <p class="splash-eyebrow">Te invito a celebrar</p>
+      <h1 class="splash-title">Mis XV Años</h1>
+      <h2 class="splash-name" id="splashName">Johana</h2>
+      <div class="splash-line"></div>
+      <p class="splash-date" id="splashDate"></p>
+      <div class="load-wrap" aria-live="polite">
+        <div class="load-track"><div id="loadBarFill"></div></div>
+        <div class="load-txt"><span id="loadLabel">Cargando imágenes</span><span id="loadPct">0%</span></div>
+      </div>
+      <button class="btn-open" id="openBtn" disabled aria-label="Abrir la invitación"><span id="openTxt">Cargando…</span></button>
+    </div>
+  </div>
+
+  <!-- ============ CONTENIDO PRINCIPAL ============ -->
+  <div id="mainContent">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="nav-bar" id="mainNav" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <span class="nav-logo">Johana</span>
+        <div class="nav-links">
+          <a href="#mensaje">Mensaje</a>
+          <a href="#itinerario">Itinerario</a>
+          <a href="#ubicaciones">Ubicaciones</a>
+          <a href="#rsvp">Confirmar</a>
+          <a href="#galeria">Galería</a>
+        </div>
+        <button class="nav-burger" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="24" height="24" fill="none" stroke="#333" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div class="nav-mobile" id="mobileMenu">
+        <a href="#mensaje">Mensaje</a><a href="#itinerario">Itinerario</a><a href="#ubicaciones">Ubicaciones</a><a href="#rsvp">Confirmar</a><a href="#galeria">Galería</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <img id="heroImg" class="hero-img" src="" alt="Johana con su vestido de XV años en tonos rojo y dorado" fetchpriority="high">
+      <div class="hero-overlay"></div>
+      <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+      <div class="hero-content blur-reveal" id="heroContent">
+        <p class="hero-eyebrow">Te invito a celebrar</p>
+        <h1 class="hero-title">Mis XV Años</h1>
+        <h2 class="hero-name" id="heroName">Johana</h2>
+        <p class="hero-quote">"Hay momentos que se vuelven inolvidables cuando se comparten con las personas que más queremos."</p>
+        <div class="hero-date-wrap"><span class="line"></span><p class="hero-date" id="heroDate"></p><span class="line"></span></div>
+        <div class="hero-arrow bounce" id="heroArrow">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          <p>Desliza para descubrir la invitación</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIA -->
+    <section class="section bg-bone" id="familia">
+      <div class="container center">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow fade-up">Con la bendición de</p>
+        <div class="fade-up" style="margin-bottom:40px">
+          <p class="family-label">Mis padres</p>
+          <div class="family-card"><p class="family-name">Ángel Cruz <span class="amp">&</span> Laura Desion</p></div>
+        </div>
+        <div class="fade-up">
+          <p class="family-label">Mis padrinos</p>
+          <div class="family-card">
+            <p class="family-name">Ismael Cruz</p>
+            <div class="family-sep"></div>
+            <p class="family-name">Jonathan Ismael Cruz <span class="amp">&</span> Anahi Eugenio</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENSAJE PERSONAL -->
+    <section class="section bg-white" id="mensaje">
+      <div class="container-sm center">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow fade-up">Unas palabras para ti</p>
+        <h3 class="h-title fade-up">De corazón</h3>
+        <div class="fade-up">
+          <svg class="quote-mark" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <p class="msg-p">Hoy cumplo quince años y no podría estar más agradecida con Dios por darme la vida y con cada una de las personas que me han acompañado en este camino.</p>
+          <p class="msg-p">A mis padres, por su amor incondicional y por enseñarme que con esfuerzo y fe todo es posible. A mis padrinos, por ser un ejemplo a seguir. Y a todos ustedes, amigos y familia, por ser parte fundamental de mi historia.</p>
+          <p class="msg-p">Este día es especial porque lo celebro con las personas que más quiero. Los espero para compartir juntos una noche llena de amor, risas y recuerdos que nunca olvidaremos.</p>
+          <div class="msg-sign"><p class="s1">Con todo mi cariño,</p><p class="s2">Johana</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="section bg-bone texture-gold" id="cuenta-regresiva">
+      <div class="container center">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow fade-up">Cuenta Regresiva</p>
+        <h3 class="h-title fade-up">Faltan solo...</h3>
+        <div class="count-row">
+          <div class="count-card fade-up"><span class="count-num" id="cDays">000</span><span class="count-lbl">Días</span></div>
+          <div class="count-card fade-up"><span class="count-num" id="cHours">00</span><span class="count-lbl">Horas</span></div>
+          <div class="count-card fade-up"><span class="count-num" id="cMinutes">00</span><span class="count-lbl">Minutos</span></div>
+          <div class="count-card fade-up"><span class="count-num" id="cSeconds">00</span><span class="count-lbl">Segundos</span></div>
+        </div>
+        <button class="btn btn-grad shimmer fade-up" id="openCalendarBtn" aria-label="Añadir el evento a mi calendario">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Añadir a mi calendario
+        </button>
+      </div>
+    </section>
+
+    <!-- ITINERARIO -->
+    <section class="section bg-white" id="itinerario">
+      <div class="container">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow center fade-up">Cronograma</p>
+        <h3 class="h-title center fade-up">Itinerario del Evento</h3>
+        <div class="timeline fade-up">
+          <div class="tl-item"><p class="tl-time">4:00 PM</p><p class="tl-title">Bendición Religiosa</p><p class="tl-sub">Parroquia de San Bartolomé Apóstol</p></div>
+          <div class="tl-item"><p class="tl-time">5:30 PM</p><p class="tl-title">Recepción</p><p class="tl-sub">Salón y Jardín "EsDeBeLaDa"</p></div>
+          <div class="tl-item"><p class="tl-time">6:00 PM</p><p class="tl-title">Cena</p><p class="tl-sub">Disfruta de una deliciosa cena</p></div>
+          <div class="tl-item"><p class="tl-time">7:00 PM</p><p class="tl-title">Baile</p><p class="tl-sub">¡A mover el esqueleto!</p></div>
+          <div class="tl-item"><p class="tl-time">8:00 PM</p><p class="tl-title">Vals</p><p class="tl-sub">El momento más esperado</p></div>
+          <div class="tl-item"><p class="tl-time">9:00 PM</p><p class="tl-title">¡Fiesta!</p><p class="tl-sub">Diversión hasta el final</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UBICACIONES -->
+    <section class="section bg-bone" id="ubicaciones">
+      <div class="container">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow center fade-up">Ubicaciones</p>
+        <h3 class="h-title center fade-up">¿Dónde nos vemos?</h3>
+        <div class="loc-grid blur-reveal">
+          <div class="loc-card fade-left">
+            <img id="imgIglesia" class="img-sm" src="" alt="Fachada de la Parroquia de San Bartolomé Apóstol en Tequisistlán" loading="lazy" decoding="async">
+            <div class="loc-body">
+              <h4 class="loc-h">Nuestra Bendición</h4>
+              <p class="loc-name" id="nomIglesia"></p>
+              <p class="loc-meta">Tequisistlán · 4:00 PM</p>
+                            <a id="linkIglesia" class="btn btn-outline shimmer" href="#" target="_blank" rel="noopener noreferrer" onclick="showToast('Abriendo Google Maps 🗺️',1000)">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Ver en Maps
+              </a>
+            </div>
+          </div>
+          <div class="loc-card featured fade-right">
+            <span class="loc-badge">★ Sede principal de la celebración</span>
+            <img id="imgSalon" class="img-lg" src="" alt="Salón y Jardín EsDeBeLaDa decorado en rojo y dorado" loading="lazy" decoding="async">
+            <div class="loc-body">
+              <h4 class="loc-h">La Celebración</h4>
+              <p class="loc-name" id="nomSalon"></p>
+              <p class="loc-meta">Recepción desde las 5:30 PM · Aquí viviremos toda la noche ✨</p>
+              <a id="linkSalon" class="btn btn-primary shimmer" href="#" target="_blank" rel="noopener noreferrer" onclick="showToast('Abriendo Google Maps 🗺️',1000)">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Cómo llegar al Salón
+              </a>
+              <div class="parking"><p>🅿️ <strong>Estacionamiento:</strong> Si llevas tu propio vehículo, tiene un costo de <strong>$50 pesos</strong> y se encuentra un poco más adelante de la entrada principal del salón.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLORES RESERVADOS -->
+    <section class="section bg-white" id="colores">
+      <div class="container-sm center">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow fade-up">El vestido es sorpresa 🤫</p>
+        <h3 class="h-title fade-up">Colores Reservados</h3>
+        <div class="color-card fade-up">
+          <p class="lead">La sorpresa de esta noche está casi lista... Te pedimos amablemente reservar el uso de los colores</p>
+          <div class="color-swatches">
+            <div class="swatch"><span class="dot" style="background:#A62639"></span><span class="lbl" style="color:#A62639">Rojo</span></div>
+            <span class="color-amp">&</span>
+            <div class="swatch"><span class="dot" style="background:#D4A853"></span><span class="lbl" style="color:#B8903F">Dorado</span></div>
+          </div>
+          <p class="lead" style="margin-bottom:0">para la quinceañera. ¡Gracias por ser parte de la magia! 💕</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section bg-bone" id="rsvp">
+      <div class="container-sm">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow center fade-up">RSVP</p>
+        <h3 class="h-title center fade-up">Confirmación de Asistencia</h3>
+        <p class="msg-p center fade-up" style="font-size:1rem">Para nosotros es muy importante contar contigo. Confírmanos antes del <strong style="color:#A62639">1 de septiembre, 2026</strong>.</p>
+        <p class="deadline-note fade-up" id="deadlineNotice"></p>
+
+        <form id="rsvpForm" class="fade-up" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="gName">Nombre completo</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">👤</span>
+              <input type="text" id="gName" class="form-input has-icon" placeholder="Tu nombre completo" required autocomplete="name">
+            </div>
+            <div class="found-badge" id="foundBadge"><span aria-hidden="true">✓</span> Registro encontrado</div>
+          </div>
+
+          <div class="dup-alert" id="dupAlert"><p>Ya confirmaste tu asistencia. Si hay algún error o cambio, puedes editar únicamente el número de invitados que asistirán. En caso de algún problema contactar mediante Whatsapp</p></div>
+
+          <fieldset class="form-group" id="attSection" style="border:none">
+            <legend class="form-label">🎀 ¿Asistirás?</legend>
+            <div class="toggle-row">
+              <div class="toggle-opt active-yes" id="attYes" role="radio" tabindex="0" aria-checked="true" onclick="setAtt(true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAtt(true);}">✓ Sí, ahí estaré</div>
+              <div class="toggle-opt" id="attNo" role="radio" tabindex="0" aria-checked="false" onclick="setAtt(false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAtt(false);}">✗ No podré ir</div>
+            </div>
+            <input type="hidden" id="attVal" value="yes">
+          </fieldset>
+
+          <div class="form-group" id="guestsSec">
+            <label class="form-label">👥 Número de invitados</label>
+            <div class="num-row">
+              <button type="button" class="num-btn" onclick="adjNum(-1)" aria-label="Disminuir número de invitados">−</button>
+              <input type="number" id="gCount" class="form-input center" value="1" min="1" max="5" readonly aria-label="Cantidad de invitados">
+              <button type="button" class="num-btn" onclick="adjNum(1)" aria-label="Aumentar número de invitados">+</button>
+            </div>
+            <p class="form-hint">Máximo 5 invitados por confirmación.</p>
+          </div>
+
+          <button type="submit" id="subBtn" class="btn-submit shimmer">Enviar Confirmación</button>
+        </form>
+
+        <div class="wa-after" id="whatsappBtn">
+          <button class="btn btn-wa shimmer" id="waAfterBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Confirmar también por WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGALOS -->
+    <section class="section bg-white" id="regalos">
+      <div class="container-sm center">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow fade-up">Regalos</p>
+        <h3 class="h-title fade-up">Mesa de Regalos</h3>
+        <div class="gift-card fade-up">
+          <div class="gift-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg></div>
+          <h4 class="gift-h">Tu presencia es nuestro mejor regalo</h4>
+          <p class="gift-p">Si deseas hacernos un presente, contaremos con un cofre para sobres el día del evento.</p>
+          <p class="gift-note">No es obligatorio regalar, tu compañía será el mejor obsequio. 💕</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA / UN CAMINO DE AMOR -->
+    <section class="section bg-bone" id="galeria">
+      <div class="container">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow center fade-up">Mi Historia</p>
+        <h3 class="h-title center fade-up">Un camino de amor</h3>
+        <p class="msg-p center fade-up" style="font-size:.95rem;color:rgba(51,51,51,.6)">Tres momentos que me han traído hasta aquí ✨ (toca una foto para ampliarla)</p>
+        <div class="gallery-grid blur-reveal" id="galeriaGrid"></div>
+      </div>
+    </section>
+
+       <!-- COMPARTIR FOTOS Y VÍDEOS (2 vías) -->
+    <section class="section bg-white" id="compartir-fotos">
+      <div class="container-sm center">
+        <div class="divider"><span>✦</span></div>
+        <p class="eyebrow fade-up">Recuerdos</p>
+        <h3 class="h-title fade-up">Comparte tus fotos y vídeos</h3>
+        <p class="msg-p fade-up" style="font-size:1rem">Si tomaste fotos o vídeos durante la celebración, ¡nos encantaría verlos! Elige la opción que prefieras:</p>
+
+        <div class="fade-up" style="display:flex; flex-direction:column; gap:14px; align-items:center;">
+          <!-- VÍA 1: Formulario (no pide cuenta) -->
+                    <a id="formLink" class="btn btn-primary shimmer" href="#" target="_blank" rel="noopener noreferrer" onclick="showToast('Abriendo Formulario 📝',1000)" style="width:100%; max-width:340px; justify-content:center;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Subir por formulario (sin cuenta)
+          </a>
+          <!-- VÍA 2: Google Fotos (galería, pide cuenta de Google) -->
+          <a id="albumLink" class="btn btn-outline shimmer" href="#" target="_blank" rel="noopener noreferrer" onclick="showToast('Abriendo Google Fotos 📸',1000)" style="width:100%; max-width:340px; justify-content:center;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Subir a la galería (Google Fotos)
+          </a>
+        </div>
+
+                <p class="form-hint fade-up" style="margin-top:18px;">💡 Si no tienes cuenta de Google, usa el formulario. Si grabaste un video muy largo, también puedes enviarlo por WhatsApp al <a href="https://wa.me/525511516648?text=Hola,%20les%20comparto%20un%20video%20largo%20de%20los%20XV%20de%20Johana" target="_blank" rel="noopener noreferrer" onclick="showToast('Abriendo WhatsApp 📤',1000)" style="color:#1976D2; font-weight:700; text-decoration:underline;">55 1151 6648</a> 📲</p>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section bg-bone" id="contacto">
+      <div class="container center">
+        <p class="eyebrow fade-up">Contacto</p>
+        <h3 class="h-title fade-up">Para emergencias o cualquier duda</h3>
+        <div class="contact-grid fade-up">
+                    <a id="telMama" class="contact-card" href="#" onclick="showToast('Abriendo Teléfono 📞',1000)"><span aria-hidden="true">📞</span><span class="role">Madre de la Quinceañera</span><span class="num" id="telMamaTxt"></span></a>
+          <a id="telPapa" class="contact-card" href="#" onclick="showToast('Abriendo Teléfono 📞',1000)"><span aria-hidden="true">📞</span><span class="role">Padre de la Quinceañera</span><span class="num" id="telPapaTxt"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="footer-name" id="footerName">Johana</p>
+      <p class="footer-date" id="footerDate"></p>
+      <div class="footer-line"></div>
+      <p class="footer-msg">Gracias por acompañarme en este momento tan especial. Nos vemos el 19 de septiembre para celebrar juntos una noche inolvidable.</p>
+      <p class="footer-sub">Con cariño,</p>
+      <p class="footer-sign">Johana</p>
+    </footer>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Galería ampliada">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar galería">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Foto siguiente">›</button>
+    <div id="lbCount" aria-live="polite"></div>
+  </div>
+
+  <!-- ============ REPRODUCTOR DE MÚSICA ============ -->
+  <div id="playerWrap" aria-label="Reproductor de música">
+    <div id="playerCore">
+      <canvas id="spectrumCanvas" width="132" height="132" aria-hidden="true"></canvas>
+      <button id="vinylBtn" aria-label="Reproducir música" aria-pressed="false">
+        <span class="vinyl-disc" id="vinylDisc" aria-hidden="true"></span>
+        <span class="vinyl-label" aria-hidden="true">J</span>
+        <svg class="pp-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pp-play" d="M8 5v14l11-7z"/>
+          <g class="pp-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g>
+        </svg>
+      </button>
+    </div>
+    <div id="playerPanel">
+      <p id="songInfo">🎵 <span id="songName"></span> – <span id="songArtist"></span></p>
+      <div id="progBar" role="slider" aria-label="Progreso de la canción" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progTrack"><div id="progFill"><span id="progKnob"></span></div></div>
+      </div>
+      <div class="time-row"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+      <div class="vol-row">
+        <button id="muteBtn" aria-label="Silenciar">🔊</button>
+        <input type="range" id="volSlider" min="0" max="100" value="80" aria-label="Volumen">
+      </div>
+    </div>
+  </div>
+  <div id="musicToast" role="status" aria-live="polite">🎵 Presiona el botón para escuchar la canción que elegimos para este día tan especial.</div>
+  <audio id="musicAudio" preload="none" loop></audio>
+
+  <!-- ============ COMPARTIR ============ -->
+  <button id="shareBtn" aria-label="Compartir invitación" aria-expanded="false" aria-haspopup="true">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+  </button>
+  <div id="shareMenu" role="menu" aria-label="Opciones para compartir">
+    <div class="share-option" role="menuitem" tabindex="0" data-share="whatsapp">
+      <svg style="color:#25D366" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </div>
+    <div class="share-option" role="menuitem" tabindex="0" data-share="instagram">
+      <svg style="color:#E1306C" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram · Chat 
+    </div>
+    <div class="share-option" role="menuitem" tabindex="0" data-share="email">
+      <svg fill="none" stroke="#A62639" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Correo electrónico
+    </div>
+    <div class="share-option" role="menuitem" tabindex="0" data-share="copy">
+      <svg fill="none" stroke="#666" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+      Copiar enlace
+    </div>
+  </div>
+
+  <!-- ============ VOLVER ARRIBA ============ -->
+  <button id="toTopBtn" aria-label="Volver al inicio">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <div class="modal-check"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div>
+      <h4 class="modal-title" id="mTitle">¡Gracias!</h4>
+      <p class="modal-msg" id="mMsg"></p>
+      <button class="btn btn-wa shimmer" id="modalWaBtn" style="width:100%;justify-content:center">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Confirmar también por WhatsApp
+      </button>
+      <button class="modal-close" id="modalClose">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+
+  <!-- ============ SCRIPTS (orden: config → effects → music → script) ============ -->
+  <script src="config.js"></script>
+  <script src="effects.js"></script>
+  <script src="music.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+              <script>
+                              /* ================================================================
+   CONFIG.JS  ·  INVITACIÓN XV AÑOS — JOHANA  (v2.0)
+   ----------------------------------------------------------------
+   🎯 Este es el ÚNICO archivo que debes editar para personalizar
+      la invitación (fotos, fechas, enlaces, música, contacto).
+   El resto del código (HTML, CSS, JS) NO necesita cambios.
+   ================================================================ */
+
+/********************************************************************
+ * 👑 DATOS DE LA QUINCEAÑERA
+ ********************************************************************/
+const NOMBRE_QUINCEANERA = "Johana";
+
+/********************************************************************
+ * 📅 CONFIGURAR FECHA Y HORA DEL EVENTO
+ * Formato ISO local: "AAAA-MM-DDTHH:MM:SS" (24 h)
+ * (Aquí 16:00 = hora de la bendición religiosa)
+ ********************************************************************/
+const FECHA_EVENTO = "2026-09-19T16:00:00";
+
+/********************************************************************
+ * ⏳ FECHA LÍMITE DE CONFIRMACIÓN (RSVP)
+ * Después de esta fecha el formulario se bloquea y se muestra el
+ * aviso para confirmar por WhatsApp.
+ ********************************************************************/
+const FECHA_LIMITE = "2026-09-01T23:59:59";
+
+/********************************************************************
+ * 📸 CAMBIAR AQUÍ LA FOTO PRINCIPAL (portada / hero)
+ * Recomendado: vertical, < 300 KB, formato .webp
+ ********************************************************************/
+const FOTO_PORTADA = "portadah.jpeg";
+
+/********************************************************************
+ * ⛪ FOTO DE LA IGLESIA (tarjeta de ubicación)
+ ********************************************************************/
+const FOTO_IGLESIA = "iglesia.jpeg";
+
+/********************************************************************
+ * 🏰 FOTO DEL SALÓN (tarjeta de ubicación)
+ ********************************************************************/
+const FOTO_SALON = "salon.jpeg";
+
+/********************************************************************
+ * 🖼️ AGREGAR AQUÍ LAS FOTOS DE LA GALERÍA ("Un camino de amor")
+ * Puedes poner 3 o más; cada una con su etapa y texto.
+ ********************************************************************/
+const GALERIA = [
+  {
+    src: "infancia.jpeg",
+    alt: "Johana de niña jugando en un jardín con flores",
+    emoji: "🌸", etapa: "Etapa 1", titulo: "Mi Infancia",
+    texto: "Los primeros pasos, los primeros sueños..."
+  },
+  {
+    src: "crecimiento.jpeg",
+    alt: "Johana creciendo y aprendiendo con sus libros",
+    emoji: "📚", etapa: "Etapa 2", titulo: "Mi Crecimiento",
+    texto: "Aprendiendo, creciendo, soñando en grande..."
+  },
+  {
+    src: "actual.jpeg",
+    alt: "Detalle del vestido rojo y dorado con la corona de Johana",
+    emoji: "👑", etapa: "Etapa 3", titulo: "Mis XV Años",
+    texto: "Un nuevo capítulo lleno de ilusiones..."
+  }
+];
+
+/********************************************************************
+ * 📍 PEGAR AQUÍ LOS LINKS DE GOOGLE MAPS
+ ********************************************************************/
+const LINK_IGLESIA = "https://maps.app.goo.gl/VzVQiip9iPNnki6MA?g_st=ac";
+const LINK_SALON   = "https://maps.app.goo.gl/rwbAQqQUnbJMV4V96";
+const NOMBRE_IGLESIA = "Parroquia de San Bartolomé Apóstol";
+const NOMBRE_SALON   = 'Salón y Jardín "EsDeBeLaDa"';
+
+/********************************************************************
+ * 📊 CONFIGURAR DATOS DE GOOGLE SHEETS / APPS SCRIPT
+ * Pega aquí la URL que te da Apps Script al "Implementar como
+ * aplicación web" (acceso: Cualquiera). Ver instrucciones abajo.
+ ********************************************************************/
+const CONFIG_SPREADSHEET = "https://script.google.com/macros/s/AKfycbyCZtSfdv2JMi9brCM82s537nobXhqCbk_XeJktFa-kvYcTHC5bofzyt5myaQpC6ixzug/exec";
+
+/********************************************************************
+ * 📱 CONFIGURAR LINKS DE REDES SOCIALES Y CONTACTO
+ * LINK_WHATSAPP = número con lada internacional SIN el signo +
+ ********************************************************************/
+const LINK_WHATSAPP  = "525511516648";
+const LINK_INSTAGRAM = "https://www.instagram.com/direct/new/";
+const LINK_FACEBOOK  = "https://www.facebook.com/";
+const TELEFONO_MAMA  = "5511516648";
+const TELEFONO_PAPA  = "5524972070";
+
+// ️ VÍA 2: álbum compartido de Google Fotos (bonito, pide cuenta de Google)
+const LINK_ALBUM_FOTOS = "https://photos.app.goo.gl/y7AphtSYzvovYVvg6";
+
+// 📝 VÍA 1: formulario (no pide cuenta, acepta fotos y videos)
+const LINK_FORMULARIO_FOTOS = "https://forms.gle/uSG8smJZNwpAQXie8";
+
+/********************************************************************
+ * 🎵 CAMBIAR AQUÍ LOS DATOS DE LA MÚSICA
+ * Coloca el archivo MP3 en la misma carpeta que index.html.
+ ********************************************************************/
+const RUTA_CANCION   = "set-fire-to-the-rain.mp3";
+const NOMBRE_CANCION = "Demons";
+const ARTISTA_CANCION = "Imagine Dragons";
+
+/* ================================================================
+   📋 INSTRUCCIONES: GOOGLE SHEETS EN TIEMPO REAL (Apps Script)
+   ----------------------------------------------------------------
+   1) Crea una Hoja de Cálculo nueva en Google.
+
+
+
+
+   2) Extensiones > Apps Script. Borra todo y pega:
+
+      function doPost(e){
+        var d = JSON.parse(e.postData.contents);
+        var sh = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+        if (sh.getLastRow() === 0)
+          sh.appendRow(['Fecha registro','Nombre','Asistirá','Invitados','Última modificación','Estado']);
+        var rows = sh.getDataRange().getValues(), idx = -1;
+        for (var i = 1; i < rows.length; i++)
+          if (String(rows[i][1]).toLowerCase() === String(d.nombre).toLowerCase()) { idx = i + 1; break; }
+        if (idx > 0) {
+          sh.getRange(idx,3).setValue(d.asistira);
+          sh.getRange(idx,4).setValue(d.invitados);
+          sh.getRange(idx,5).setValue(d.ultima_modificacion);
+          sh.getRange(idx,6).setValue('✏️ Actualizado');
+        } else {
+          sh.appendRow([d.fecha_registro, d.nombre, d.asistira, d.invitados, d.ultima_modificacion, '✅ Nuevo']);
+        }
+        return ContentService.createTextOutput(JSON.stringify({status:'ok'}))
+               .setMimeType(ContentService.MimeType.JSON);
+      }
+
+   3) Implementar > Nueva implementación > Tipo: "Aplicación web"
+      > Acceso: "Cualquier persona" > Implementar.
+   4) Copia la URL y pégala en CONFIG_SPREADSHEET (arriba).
+   5) Para totales en la hoja usa:
+        =CONTARA(B2:B)            → total de registros
+        =SUMAR.SI(C2:C;"Si";D2:D) → total de personas confirmadas
+   ================================================================ */
+
+/* ================================================================
+   EFFECTS.JS · Animaciones, estrellas, partículas y scroll (rAF)
+   ================================================================ */
+const FX = (() => {
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  let revealObs, blurObs;
+
+  /* --- Estrellas fugaces + titilantes en el splash --- */
+  function splashStars() {
+    const splash = $('splashScreen');
+    if (!splash || REDUCE) return;
+    let i, el;
+    for (i = 0; i < 8; i++) {
+      el = document.createElement('div'); el.className = 'shoot-star';
+      el.style.top = (3 + Math.random() * 65) + '%';
+      el.style.left = (25 + Math.random() * 70) + '%';
+      el.style.setProperty('--rot', (115 + Math.random() * 35) + 'deg');
+      el.style.setProperty('--dur', (2.6 + Math.random() * 2.6) + 's');
+      el.style.setProperty('--delay', (Math.random() * 7) + 's');
+      splash.appendChild(el);
+    }
+    for (i = 0; i < 14; i++) {
+      el = document.createElement('div'); el.className = 'twinkle';
+      el.style.top = (Math.random() * 95) + '%';
+      el.style.left = (Math.random() * 95) + '%';
+      el.style.setProperty('--tdur', (2 + Math.random() * 3) + 's');
+      el.style.setProperty('--tdelay', (Math.random() * 4) + 's');
+      splash.appendChild(el);
+    }
+  }
+
+  /* --- Partículas doradas en el hero (10) --- */
+  function heroParticles() {
+    const box = $('heroParticles');
+    if (!box) return;
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('div'); p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = (Math.random() * 6) + 's';
+      p.style.animationDuration = (5 + Math.random() * 4) + 's';
+      box.appendChild(p);
+    }
+  }
+
+  /* --- Observadores de revelado (fade / blur) --- */
+  function observers() {
+    revealObs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); revealObs.unobserve(en.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    blurObs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('revealed'); blurObs.unobserve(en.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el => revealObs.observe(el));
+    document.querySelectorAll('.blur-reveal').forEach(el => blurObs.observe(el));
+  }
+  /* Permite registrar elementos creados dinámicamente (galería) */
+  function observe(el) { if (revealObs) revealObs.observe(el); }
+
+  /* --- Bucle de scroll con requestAnimationFrame (60 FPS) --- */
+  function scrollLoop() {
+    const pbar = $('progressBar'), nav = $('mainNav'), toTop = $('toTopBtn');
+    const heroImg = $('heroImg'), heroArrow = $('heroArrow');
+    let ticking = false, away = false;
+    function update() {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (pbar) pbar.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+      if (nav) nav.classList.toggle('scrolled', y > 80);
+      if (toTop) toTop.classList.toggle('show', y > 600);
+      if (!REDUCE && heroImg && y < window.innerHeight * 1.2) {
+        heroImg.style.transform = 'translateY(' + Math.min(y * 0.15, 50) + 'px) scale(1.12)';
+      }
+      if (y > 300) away = true;
+      if (away && y < 50 && heroArrow) {
+        away = false;
+        heroArrow.classList.remove('bounce');
+        void heroArrow.offsetWidth;        // reflow para reiniciar animación
+        heroArrow.classList.add('bounce');
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  }
+
+  function init() { splashStars(); heroParticles(); observers(); scrollLoop(); }
+  return { init, observe, REDUCE };
+})();
+
+/* ================================================================
+   MUSIC.JS · Reproductor profesional modular
+   Funciones: initPlayer, playMusic, pauseMusic, toggleMusic,
+   drawSpectrum, animatePlayer, updateProgress, fadeIn, fadeOut
+   ================================================================ */
+const MusicPlayer = (() => {
+  const $ = id => document.getElementById(id);
+  let audio, ctx, analyser, freq, srcNode;
+  let playing = false, vol = 0.8, muted = false;
+  let rot = 0, glow = 0, bass = 0, t = 0;
+  let canvas, cctx, dpr, S = 132;
+  let wrap, core, disc, bar, fill, muteBtn;
+  let parts = [];
+  let drag = false;
+
+  /* ---------- INICIALIZACIÓN ---------- */
+  function initPlayer() {
+    audio = $('musicAudio');
+    audio.src = RUTA_CANCION;
+    audio.preload = 'none';
+    audio.loop = true;
+    audio.volume = 0;
+    wrap = $('playerWrap'); core = $('playerCore'); disc = $('vinylDisc');
+    bar = $('progBar'); fill = $('progFill'); muteBtn = $('muteBtn');
+    canvas = $('spectrumCanvas'); cctx = canvas.getContext('2d');
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = S * dpr; canvas.height = S * dpr; cctx.scale(dpr, dpr);
+    $('songName').textContent = NOMBRE_CANCION;
+    $('songArtist').textContent = ARTISTA_CANCION;
+
+    $('vinylBtn').addEventListener('click', toggleMusic);
+    muteBtn.addEventListener('click', toggleMute);
+    $('volSlider').addEventListener('input', e => { vol = e.target.value / 100; muted = false; applyVol(); syncMute(); });
+    audio.addEventListener('loadedmetadata', () => { $('timeDur').textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', updateProgress);
+    core.addEventListener('mouseenter', () => wrap.classList.add('panelOpen'));
+    wrap.addEventListener('mouseleave', () => { if (!playing) wrap.classList.remove('panelOpen'); });
+    initProgress();
+    animatePlayer();
+  }
+
+  /* ---------- AudioContext (creado en el primer gesto) ---------- */
+  function ensureCtx() {
+    if (!ctx) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        srcNode = ctx.createMediaElementSource(audio);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.82;
+        srcNode.connect(analyser); analyser.connect(ctx.destination);
+        freq = new Uint8Array(analyser.frequencyBinCount);
+      } catch (e) { ctx = null; }
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+
+  /* ---------- PLAY / PAUSE / TOGGLE con await + errores ---------- */
+  async function playMusic() {
+    ensureCtx();
+    try {
+      await audio.play();
+      playing = true; ui(true); await fadeIn(0.5);
+            if (typeof showToast === 'function') showToast('Reproduciendo música 🎵', 1000);
+    } catch (err) {
+      // Modo demostración visual si falta el archivo MP3
+      playing = true; ui(true);
+      if (typeof showToast === 'function') showToast('🎵 Agrega el archivo "' + RUTA_CANCION + '" junto a index.html', 4000);
+    }
+  }
+  async function pauseMusic() {
+    await fadeOut(0.35);
+    audio.pause();
+    playing = false; ui(false);
+    if (typeof showToast === 'function') showToast('Música pausada ⏸️', 1000);
+  }
+  async function toggleMusic() { playing ? await pauseMusic() : await playMusic(); }
+
+  /* ---------- Volumen progresivo (fade in / out) ---------- */
+  function fadeIn(dur) {
+    return new Promise(res => {
+      const target = muted ? 0 : vol, t0 = performance.now();
+      audio.volume = 0;
+      (function step(now) {
+        const p = Math.min((now - t0) / (dur * 1000), 1);
+        audio.volume = target * p;
+        (p < 1 && playing) ? requestAnimationFrame(step) : res();
+      })(t0);
+    });
+  }
+  function fadeOut(dur) {
+    return new Promise(res => {
+      const from = audio.volume, t0 = performance.now();
+      (function step(now) {
+        const p = Math.min((now - t0) / (dur * 1000), 1);
+        audio.volume = Math.max(from * (1 - p), 0);
+        p < 1 ? requestAnimationFrame(step) : res();
+      })(t0);
+    });
+  }
+  function applyVol() { audio.volume = muted ? 0 : vol; }
+  function toggleMute() { muted = !muted; applyVol(); syncMute(); }
+  function syncMute() { muteBtn.textContent = (muted || vol === 0) ? '🔇' : '🔊'; muteBtn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar'); }
+
+  /* ---------- UI (clases, aria, panel) ---------- */
+  function ui(on) {
+    wrap.classList.toggle('playing', on);
+    wrap.classList.toggle('panelOpen', on);
+    const btn = $('vinylBtn');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música');
+  }
+
+  /* ---------- Barra de progreso interactiva (arrastrable) ---------- */
+  function initProgress() {
+    const seek = e => {
+      const r = bar.getBoundingClientRect();
+      let p = (e.clientX - r.left) / r.width;
+      p = Math.max(0, Math.min(1, p));
+      if (audio.duration && isFinite(audio.duration)) { audio.currentTime = p * audio.duration; updateProgress(); }
+    };
+    bar.addEventListener('pointerdown', e => { drag = true; try { bar.setPointerCapture(e.pointerId); } catch (x) {} seek(e); });
+    bar.addEventListener('pointermove', e => { if (drag) seek(e); });
+    bar.addEventListener('pointerup', () => { drag = false; });
+    bar.addEventListener('pointercancel', () => { drag = false; });
+    bar.addEventListener('keydown', e => {
+      if (!audio.duration) return;
+      if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+    });
+  }
+  function updateProgress() {
+    if (!audio.duration || !isFinite(audio.duration)) return;
+    const p = audio.currentTime / audio.duration * 100;
+    fill.style.width = p + '%';
+    $('timeCur').textContent = fmt(audio.currentTime);
+    bar.setAttribute('aria-valuenow', Math.round(p));
+  }
+
+  /* ---------- Bucle de animación (rAF) ---------- */
+  function animatePlayer() {
+    t += 0.016;
+    if (playing && analyser) {
+      analyser.getByteFrequencyData(freq);
+      let b = 0; for (let i = 0; i < 8; i++) b += freq[i];
+      bass = b / (8 * 255);
+    } else { bass *= 0.92; }
+    rot += playing ? (0.5 + bass * 1.6) : 0.12;     // velocidad ajustada al ritmo
+    if (disc) disc.style.transform = 'rotate(' + rot + 'deg)';
+    glow += (bass - glow) * 0.15;                   // glow dinámico por graves
+    if (core) core.style.boxShadow = '0 0 ' + (10 + glow * 36).toFixed(0) + 'px rgba(212,168,83,' + (0.18 + glow * 0.45).toFixed(2) + ')';
+    drawSpectrum();
+    requestAnimationFrame(animatePlayer);
+  }
+
+  /* ---------- Espectro circular (estilo Spotify/Apple) + partículas ---------- */
+  function drawSpectrum() {
+    cctx.clearRect(0, 0, S, S);
+    const cx = S / 2, cy = S / 2, baseR = 42, bars = 48;
+    for (let i = 0; i < bars; i++) {
+      const ang = (i / bars) * Math.PI * 2 - Math.PI / 2;
+      let len;
+      if (playing) {
+        if (freq) {
+          const v = freq[Math.floor(i / bars * freq.length * 0.7)] / 255;
+          len = 3 + v * 22;
+        } else {
+          len = 4 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 12 + Math.abs(Math.sin(t * 3.1 + i * 1.3)) * 6;
+        }
+      } else {
+        len = 3 + Math.sin(i * 0.35 + t * 1.8) * 1.8 + 1.8;   // espiral suave sin picos
+      }
+      const x1 = cx + Math.cos(ang) * baseR, y1 = cy + Math.sin(ang) * baseR;
+      const x2 = cx + Math.cos(ang) * (baseR + len), y2 = cy + Math.sin(ang) * (baseR + len);
+      cctx.strokeStyle = playing ? 'rgba(212,168,83,' + (0.35 + Math.min(len, 24) / 32).toFixed(2) + ')' : 'rgba(166,38,57,0.30)';
+      cctx.lineWidth = 2.2; cctx.lineCap = 'round';
+      cctx.beginPath(); cctx.moveTo(x1, y1); cctx.lineTo(x2, y2); cctx.stroke();
+    }
+    /* Partículas doradas durante la reproducción */
+    if (playing && !FX.REDUCE) {
+      if (parts.length < 26 && Math.random() < 0.4) {
+        const a = Math.random() * Math.PI * 2;
+        parts.push({ a, r: baseR + 6, life: 1, sp: 0.3 + Math.random() * 0.5, sz: 1 + Math.random() * 1.6 });
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.r += p.sp; p.life -= 0.012;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        const px = cx + Math.cos(p.a) * p.r, py = cy + Math.sin(p.a) * p.r;
+        cctx.fillStyle = 'rgba(245,231,200,' + (p.life * 0.7).toFixed(2) + ')';
+        cctx.beginPath(); cctx.arc(px, py, p.sz, 0, Math.PI * 2); cctx.fill();
+      }
+    } else if (parts.length) { parts.length = 0; }
+  }
+
+  /* ---------- Utilidades ---------- */
+  function fmt(s) {
+    if (!s || !isFinite(s)) return '0:00';
+    return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  }
+  function isPlaying() { return playing; }
+
+  return { initPlayer, playMusic, pauseMusic, toggleMusic, isPlaying };
+})();
+
+/* ================================================================
+   SCRIPT.JS · Lógica principal (carga, config, countdown, nav,
+   lightbox, compartir, RSVP, calendario, service worker)
+   ================================================================ */
+const $ = id => document.getElementById(id);
+
+/* ---------- Aplicar contenido desde CONFIG.JS ---------- */
+function applyConfig() {
+  document.title = 'Mis XV Años – ' + NOMBRE_QUINCEANERA;
+  const d = new Date(FECHA_EVENTO);
+  window.EVENT_DATE = d;
+  window.DEADLINE = new Date(FECHA_LIMITE);
+  const fechaTxt = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fechaCorta = d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('splashName').textContent = NOMBRE_QUINCEANERA;
+  $('splashDate').textContent = fechaTxt;
+  $('heroName').textContent = NOMBRE_QUINCEANERA;
+  $('heroDate').textContent = fechaTxt;
+  $('footerName').textContent = NOMBRE_QUINCEANERA;
+  $('footerDate').textContent = fechaCorta;
+  $('heroImg').src = FOTO_PORTADA;
+  $('imgIglesia').src = FOTO_IGLESIA;
+  $('imgSalon').src = FOTO_SALON;
+  $('linkIglesia').href = LINK_IGLESIA;
+  $('linkSalon').href = LINK_SALON;
+  $('nomIglesia').textContent = NOMBRE_IGLESIA;
+  $('nomSalon').textContent = NOMBRE_SALON;
+  $('telMama').href = 'tel:+52' + TELEFONO_MAMA;
+  $('telMamaTxt').textContent = fmtTel(TELEFONO_MAMA);
+  $('telPapa').href = 'tel:+52' + TELEFONO_PAPA;
+  $('telPapaTxt').textContent = fmtTel(TELEFONO_PAPA);
+  $('albumLink').href = LINK_ALBUM_FOTOS;
+  $('formLink').href = LINK_FORMULARIO_FOTOS;
+  buildGaleria();
+}
+function fmtTel(t) { return t.replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3'); }
+
+/* ---------- Construir galería desde GALERIA ---------- */
+function buildGaleria() {
+  const grid = $('galeriaGrid');
+  GALERIA.forEach((g, i) => {
+    const card = document.createElement('div');
+    card.className = 'history-card fade-up';
+    card.style.transitionDelay = (i * 0.15) + 's';
+    card.setAttribute('role', 'button'); card.tabIndex = 0;
+    card.setAttribute('aria-label', 'Ampliar fotografía: ' + g.titulo);
+    card.innerHTML =
+      '<img src="' + g.src + '" alt="' + g.alt + '" loading="lazy" decoding="async">' +
+      '<div class="h-overlay"><div>' +
+      '<p class="g-etapa">' + g.emoji + ' ' + g.etapa + '</p>' +
+      '<h4 class="g-titulo">' + g.titulo + '</h4>' +
+      '<p class="g-texto">' + g.texto + '</p>' +
+      '</div></div>';
+    const open = () => openLB(i);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    grid.appendChild(card);
+    FX.observe(card);
+  });
+}
+
+/* ---------- Pantalla de carga con % real de imágenes ---------- */
+function initLoader() {
+  const urls = [FOTO_PORTADA, FOTO_IGLESIA, FOTO_SALON].concat(GALERIA.map(g => g.src));
+  let done = 0, total = urls.length;
+  const pct = $('loadPct'), bar = $('loadBarFill'), btn = $('openBtn'), txt = $('openTxt'), lbl = $('loadLabel');
+  function paint() {
+    const p = Math.round(done / total * 100);
+    pct.textContent = p + '%'; bar.style.width = p + '%';
+    if (p >= 100) { btn.disabled = false; btn.classList.add('ready'); txt.textContent = '✦  Abrir Invitación  ✦'; lbl.textContent = 'Lista para abrir'; }
+  }
+  urls.forEach(u => { const im = new Image(); im.onload = im.onerror = () => { done++; paint(); }; im.src = u; });
+  setTimeout(paint, 120);
+  setTimeout(() => { if (done < total) { done = total; paint(); } }, 8000); // respaldo
+}
+
+/* ---------- Abrir invitación ---------- */
+function openInvitation() {
+  $('splashScreen').classList.add('hidden');
+  $('mainContent').classList.add('visible');
+  setTimeout(() => { $('splashScreen').style.display = 'none'; }, 900);
+  setTimeout(() => { $('heroContent').classList.add('revealed'); }, 200);
+  // Notificación elegante de música tras unos segundos
+  setTimeout(() => { if (!MusicPlayer.isPlaying()) showMusicToast(); }, 4000);
+}
+function showMusicToast() {
+  const mt = $('musicToast');
+  mt.classList.add('show');
+  const hide = () => mt.classList.remove('show');
+  mt.onclick = hide;
+  setTimeout(hide, 7000);
+}
+
+/* ---------- Navegación móvil ---------- */
+function initNav() {
+  const btn = $('mobileMenuBtn'), menu = $('mobileMenu');
+  btn.addEventListener('click', () => { const open = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', String(open)); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }));
+}
+
+/* ---------- Cuenta regresiva (D / H / M / S) ---------- */
+function initCountdown() {
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const diff = window.EVENT_DATE - new Date();
+    if (diff <= 0) { $('cDays').textContent = '0'; $('cHours').textContent = '00'; $('cMinutes').textContent = '00'; $('cSeconds').textContent = '00'; return; }
+    $('cDays').textContent = Math.floor(diff / 864e5);
+    $('cHours').textContent = pad(Math.floor((diff % 864e5) / 36e5));
+    $('cMinutes').textContent = pad(Math.floor((diff % 36e5) / 6e4));
+    $('cSeconds').textContent = pad(Math.floor((diff % 6e4) / 1e3));
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+/* ---------- Lightbox ---------- */
+let lbIdx = 0; const lbSrcs = [], lbAlts = [];
+function initLightbox() {
+  GALERIA.forEach(g => { lbSrcs.push(g.src); lbAlts.push(g.alt); });
+  $('lbClose').addEventListener('click', closeLB);
+  $('lbPrev').addEventListener('click', () => navLB(-1));
+  $('lbNext').addEventListener('click', () => navLB(1));
+  $('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLB(); });
+  document.addEventListener('keydown', e => {
+    if (!$('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') closeLB();
+    if (e.key === 'ArrowLeft') navLB(-1);
+    if (e.key === 'ArrowRight') navLB(1);
+  });
+  let tx = null;
+  $('lightbox').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  $('lightbox').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) navLB(dx > 0 ? -1 : 1); tx = null; });
+}
+function updateLB() {
+  const img = $('lbImg'); img.style.opacity = 0;
+  setTimeout(() => { img.src = lbSrcs[lbIdx]; img.alt = lbAlts[lbIdx]; img.onload = () => { img.style.opacity = 1; }; setTimeout(() => { img.style.opacity = 1; }, 600); $('lbCount').textContent = (lbIdx + 1) + ' / ' + lbSrcs.length; }, 160);
+}
+function openLB(i) { lbIdx = i; updateLB(); $('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; $('lbClose').focus(); }
+function closeLB() { $('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+function navLB(dir) { lbIdx = (lbIdx + dir + lbSrcs.length) % lbSrcs.length; updateLB(); }
+
+/* ---------- Compartir ---------- */
+function initShare() {
+  const btn = $('shareBtn'), menu = $('shareMenu');
+  btn.addEventListener('click', () => { const open = menu.classList.toggle('show'); btn.setAttribute('aria-expanded', String(open)); btn.classList.toggle('no-tip', open); });
+  menu.querySelectorAll('[data-share]').forEach(opt => {
+    const act = () => shareVia(opt.getAttribute('data-share'));
+    opt.addEventListener('click', act);
+    opt.addEventListener('keydown', e => { if (e.key === 'Enter') act(); });
+  });
+  document.addEventListener('click', e => { if (!btn.contains(e.target) && !menu.contains(e.target)) { menu.classList.remove('show'); btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('no-tip'); } });
+}
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+  else fallbackCopy(txt);
+}
+function fallbackCopy(txt) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); }
+function shareVia(type) {
+  const url = window.location.href;
+  const text = '¡Estás invitado a los XV años de ' + NOMBRE_QUINCEANERA + '! 🎀 Sábado 19 de septiembre de 2026. ¡No faltes!';
+  let toastMsg = '';
+  if (type === 'whatsapp') { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank'); toastMsg = 'Abriendo WhatsApp 💬'; }
+  else if (type === 'instagram') { copyText(url); window.open(LINK_INSTAGRAM, '_blank'); toastMsg = 'Abriendo Instagram 📱'; }
+  else if (type === 'email') { window.location.href = 'mailto:?subject=' + encodeURIComponent('Invitación: Mis XV Años – ' + NOMBRE_QUINCEANERA + ' 🎀') + '&body=' + encodeURIComponent(text + '\n\n' + url); toastMsg = 'Abriendo Correo ✉️'; }
+  else if (type === 'copy') { copyText(url); toastMsg = 'Enlace Copiado 🔗'; }
+  if (toastMsg) showToast(toastMsg, 1000);
+  $('shareMenu').classList.remove('show'); $('shareBtn').setAttribute('aria-expanded', 'false'); $('shareBtn').classList.remove('no-tip');
+}
+
+/* ---------- Calendario ---------- */
+function openCalendar() {
+  const s = window.EVENT_DATE.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const e = new Date(window.EVENT_DATE.getTime() + 7 * 36e5).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mis XV Años - ' + NOMBRE_QUINCEANERA) + '&dates=' + s + '/' + e + '&details=' + encodeURIComponent('¡Te espero para celebrar mis XV años! 🎀✨') + '&location=' + encodeURIComponent(NOMBRE_IGLESIA), '_blank');
+  showToast('📅 Se abrirá tu calendario');
+}
+
+/* ---------- RSVP ---------- */
+function initRSVP() {
+  const pastDeadline = new Date() > window.DEADLINE;
+  const nameIn = $('gName'), foundBadge = $('foundBadge'), dupAlert = $('dupAlert'), subBtn = $('subBtn'), gCount = $('gCount');
+
+  if (pastDeadline) {
+    $('deadlineNotice').innerHTML = '⚠️ El plazo para confirmar ha finalizado. Para confirmar, escribe al <a href="tel:+52' + TELEFONO_MAMA + '">' + fmtTel(TELEFONO_MAMA) + '</a> (Mamá) o al <a href="tel:+52' + TELEFONO_PAPA + '">' + fmtTel(TELEFONO_PAPA) + '</a> (Papá).';
+    subBtn.disabled = true; subBtn.textContent = 'Plazo finalizado';
+  }
+
+  const getGuests = () => { try { return JSON.parse(localStorage.getItem('xvGuests') || '{}'); } catch (e) { return {}; } };
+  const saveGuest = (n, d) => { const g = getGuests(); g[n.toLowerCase().trim()] = d; localStorage.setItem('xvGuests', JSON.stringify(g)); };
+  const lockAtt = () => ['attYes', 'attNo'].forEach(id => { const el = $(id); el.style.pointerEvents = 'none'; el.style.opacity = '0.5'; el.setAttribute('tabindex', '-1'); });
+  const unlockAtt = () => ['attYes', 'attNo'].forEach(id => { const el = $(id); el.style.pointerEvents = ''; el.style.opacity = ''; el.setAttribute('tabindex', '0'); });
+
+  function showFound(rec) { foundBadge.classList.add('show'); dupAlert.classList.add('show'); lockAtt(); gCount.value = rec.count; setAtt(rec.attendance === 'Si'); if (!pastDeadline) subBtn.textContent = 'Actualizar número de invitados'; }
+  function hideFound() { foundBadge.classList.remove('show'); dupAlert.classList.remove('show'); unlockAtt(); if (!pastDeadline) subBtn.textContent = 'Enviar Confirmación'; }
+
+  nameIn.addEventListener('blur', () => { const n = nameIn.value.trim(); if (!n) { hideFound(); return; } const r = getGuests()[n.toLowerCase()]; r ? showFound(r) : hideFound(); });
+  nameIn.addEventListener('input', () => { if (foundBadge.classList.contains('show') && !getGuests()[nameIn.value.trim().toLowerCase()]) hideFound(); });
+
+  window.setAtt = function (val) {
+    $('attYes').classList.toggle('active-yes', val); $('attNo').classList.toggle('active-no', !val);
+    $('attYes').setAttribute('aria-checked', String(val)); $('attNo').setAttribute('aria-checked', String(!val));
+    $('attVal').value = val ? 'yes' : 'no';
+    const f = $('guestsSec'); f.style.opacity = val ? '1' : '0.4'; f.style.pointerEvents = val ? 'auto' : 'none';
+  };
+  window.adjNum = function (d) { gCount.value = Math.max(1, Math.min(5, parseInt(gCount.value) + d)); };
+
+  $('rsvpForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (pastDeadline) { showToast('El plazo ha finalizado. Contacta por WhatsApp.'); return; }
+    const name = nameIn.value.trim(), att = $('attVal').value === 'yes', count = gCount.value;
+    if (!name) { showToast('Por favor ingresa tu nombre.'); nameIn.focus(); return; }
+    const existing = getGuests()[name.toLowerCase()], isEdit = !!existing;
+    subBtn.innerHTML = 'Enviando...'; subBtn.disabled = true; subBtn.style.opacity = '0.7';
+    const nowStr = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' });
+    const payload = { nombre: name, asistira: att ? 'Si' : 'No', invitados: count, fecha_registro: existing ? existing.registered : nowStr, ultima_modificacion: nowStr, es_edicion: isEdit ? 'Si' : 'No' };
+
+    function onSuccess() {
+      saveGuest(name, { count: count, attendance: att ? 'Si' : 'No', registered: existing ? existing.registered : nowStr, updated: nowStr });
+      showModal(att, name, count, isEdit); $('whatsappBtn').classList.add('show');
+    }
+    // text/plain evita el preflight CORS con Apps Script
+    fetch(CONFIG_SPREADSHEET, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(r => { if (r.ok) return r.json(); throw new Error('fail'); })
+      .then(onSuccess)
+      .catch(() => { // respaldo fire-and-forget + guardado local
+        fetch(CONFIG_SPREADSHEET, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(() => {});
+        onSuccess();
+      })
+      .finally(() => { subBtn.innerHTML = isEdit ? 'Actualizar número de invitados' : 'Enviar Confirmación'; subBtn.disabled = false; subBtn.style.opacity = '1'; });
+  });
+
+  setAtt(true);
+}
+
+function showModal(att, name, count, isEdit) {
+  $('mTitle').textContent = isEdit ? '¡Registro actualizado!' : '¡Gracias por confirmar!';
+  $('mMsg').textContent = att ? ('Perfecto, ' + name + '. Confirmas con ' + count + ' invitado(s). ¡Nos vemos pronto!') : ('Gracias, ' + name + '. Lamentamos que no puedas acompañarnos.');
+  $('modal').classList.add('active');
+}
+function closeModal() { $('modal').classList.remove('active'); }
+
+function sendWhatsApp() {
+  const name = $('gName').value.trim(), att = $('attVal').value === 'yes', count = $('gCount').value;
+  let g; try { g = JSON.parse(localStorage.getItem('xvGuests') || '{}'); } catch (e) { g = {}; }
+  const existing = g[name.toLowerCase()];
+  let msg;
+  if (existing) msg = '¡Hola! 🎀 Actualizo mi registro para los XV de ' + NOMBRE_QUINCEANERA + '.\n👤 ' + name + '\n📝 Nuevo total: ' + count + ' persona(s)';
+  else msg = att ? ('¡Hola! 🎀 Confirmo mi asistencia para los XV de ' + NOMBRE_QUINCEANERA + '.\n👤 ' + name + '\n✅ Asistiré\n👥 ' + count + ' persona(s)') : ('¡Hola! 🎀 Sobre los XV de ' + NOMBRE_QUINCEANERA + '.\n👤 ' + name + '\n❌ No podré asistir.');
+    showToast('Abriendo WhatsApp 💬', 1000);
+  window.open('https://wa.me/' + LINK_WHATSAPP + '?text=' + encodeURIComponent(msg + '\n\n¡Nos vemos pronto! ✨'), '_blank');
+  closeModal();
+}
+
+/* ---------- Toast ---------- */
+function showToast(msg, ms) { const t = $('toast'); $('toastMsg').textContent = msg; t.classList.add('show'); clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), ms || 3500); }
+
+/* ---------- Service Worker (offline) ---------- */
+function registerSW() {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
+}
+
+/* ---------- Arranque ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  applyConfig();
+  initLoader();
+  FX.init();
+  MusicPlayer.initPlayer();
+  initCountdown();
+  initNav();
+  initLightbox();
+  initShare();
+  initRSVP();
+  registerSW();
+
+  // Listeners de botones (sin onclick inline)
+  $('openBtn').addEventListener('click', openInvitation);
+  $('openCalendarBtn').addEventListener('click', openCalendar);
+  $('toTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $('modalClose').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  $('waAfterBtn').addEventListener('click', sendWhatsApp);
+  $('modalWaBtn').addEventListener('click', sendWhatsApp);
+});
+
+/* ================================================================
+   SW.JS · Service Worker — caché offline (stale-while-revalidate)
+   Permite que la invitación funcione con conexión deficiente/nula.
+   ================================================================ */
+const CACHE = 'xv-johana-v2';
+const ASSETS = ['index.html', 'style.css', 'script.js', 'music.js', 'effects.js', 'config.js'];
+
+self.addEventListener('install', e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;   // solo recursos propios
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      const network = fetch(e.request).then(res => {
+        if (res && res.ok) { const clone = res.clone(); caches.open(CACHE).then(c => c.put(e.request, clone)); }
+        return res;
+      }).catch(() => cached);
+      return cached || network;
+    })
+  );
+});
+
+
+              </script>
+                        </body>
+                        </html>
+                    
